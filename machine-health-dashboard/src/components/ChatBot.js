@@ -13,7 +13,7 @@ export default function ChatBot({
     {
       role: "assistant",
       content:
-        "Hi! I'm your Machine Health Assistant. Ask me anything about the machine.",
+        "Hi!👮‍♂️ I'm your Machine Health Assistant. Ask me anything about the machine.",
     },
   ]);
 
