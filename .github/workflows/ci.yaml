@@ -22,4 +22,4 @@ jobs:
         run: python --version
       
       - name: github-version
-        run: github --version
+        run: git --version
