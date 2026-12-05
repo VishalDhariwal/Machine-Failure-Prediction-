@@ -1,0 +1,18 @@
+services:
+  fastapi:
+    build: ./Backend
+    image: machine-back:test
+    container_name: machine-back-test
+    environment:
+      - GROQ_API_KEY=thisisgroqapi
+    ports:
+      - 8000:8000
+
+  streamlit:
+    build: ./machine-health-dashboard
+    image: machine-front:test
+    container_name: machine-frontend-test
+    environment:
+      - REACT_APP_API_URL=http://host.docker.internal:8000
+    ports:
+      - 3001:80
