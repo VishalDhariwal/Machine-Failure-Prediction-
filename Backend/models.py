@@ -1,14 +1,16 @@
 import joblib
 import io
 import csv
+from pathlib import Path
 import numpy as np
 
 # ==============================
 # LOAD MODELS
 # ==============================
-stage1_bundle = joblib.load("Backend/ml-models/stage1_bundle7.pkl")
-stage2_bundle = joblib.load("Backend/ml-models/stage2_bundle7.pkl")
-iso_bundle = joblib.load("Backend/ml-models/iso_bundle.pkl")
+MODEL_DIR = Path(__file__).resolve().parent / "ml-models"
+stage1_bundle = joblib.load(MODEL_DIR / "stage1_bundle7.pkl")
+stage2_bundle = joblib.load(MODEL_DIR / "stage2_bundle7.pkl")
+iso_bundle = joblib.load(MODEL_DIR / "iso_bundle.pkl")
 
 stage1_model = stage1_bundle["model"]
 stage1_features = stage1_bundle["feature_columns"]
