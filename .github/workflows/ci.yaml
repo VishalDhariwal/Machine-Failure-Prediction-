@@ -66,7 +66,7 @@ jobs:
               cache : "npm"
               cache-dependency-path: machine-health-dashboard/package-lock.json
       
-      - name : install dependency
+      - name : install frontend dependency
         working-directory: machine-health-dashboard
         run : | 
             npm install
