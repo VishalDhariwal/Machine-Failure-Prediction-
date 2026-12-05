@@ -23,6 +23,9 @@ jobs:
       
       - name: github-version
         run: git --version
+
+      - name : docker versiom
+        run : docker --version
     
   backend:
     name : backend ci
@@ -71,3 +74,29 @@ jobs:
       - name : build frontend
         working-directory : machine-health-dashboard
         run : npm run build
+
+  docker-build :
+    name : build docker images
+    runs-on : ubuntu-latest
+
+    needs : 
+      - backend
+      - frontend
+
+
+    steps :
+
+      - name : checkout code
+        uses : actions/checkout@v4
+
+      - name : build backend image
+        run : docker build -t machine-back:test ./Backend
+
+      - name : checkout code
+        uses :  actions/checkout@v4
+
+      - name : build docker image
+        run : docker build -t machine-front:test ./machine-health-dashboard
+
+      - name : docker images
+        run : docker images
