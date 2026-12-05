@@ -40,7 +40,7 @@ jobs:
         with : 
               python-version : "3.12"
 
-      - name : install depedencies
+      - name : install backend depedencies
         working-directory: Backend
         run : |
             python -m pip install --upgrade pip
