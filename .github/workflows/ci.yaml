@@ -1,0 +1,25 @@
+name: my first worklow
+
+on:
+  push:
+    branches:
+      - main
+    
+    pull_requests:
+      branches:
+        - main
+
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: welcome
+        run : echo "hello from github"
+      
+      - name: python-version
+        run: python --version
+      
+      - name: github-version
+        run: github --version
